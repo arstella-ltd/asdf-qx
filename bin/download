@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+GH_REPO="https://github.com/arstella-ltd/Qx"
+TOOL_NAME="qx"
+
+plugin_dir=$(dirname "$(dirname "${BASH_SOURCE[0]}")")
+
+# shellcheck source=../lib/utils.bash
+source "${plugin_dir}/lib/utils.bash"
+
+mkdir -p "$ASDF_DOWNLOAD_PATH"
+
+release_file="$ASDF_DOWNLOAD_PATH/$TOOL_NAME-$ASDF_INSTALL_VERSION.zip"
+
+# Download the release file
+download_release "$ASDF_INSTALL_VERSION" "$release_file"
+
+# Extract contents to the download directory
+echo "* Extracting $TOOL_NAME release $ASDF_INSTALL_VERSION..."
+unzip -q "$release_file" -d "$ASDF_DOWNLOAD_PATH" || fail "Could not extract $release_file"
+rm "$release_file"
